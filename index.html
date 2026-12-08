@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>汀澜小镇 · TynLen MC</title>
+<meta name="description" content="汀澜小镇 TynLen —— 一个慢慢玩的 Minecraft 1.12.2 生存服务器。粘液科技、深渊工艺、经济商店、地标与领地、头衔系统、假人挂机。">
+<style>
+  :root{
+    --bg:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --sub:#86868b;
+    --line:#e5e5ea; --accent:#2f6bff; --green:#34c759; --red:#ff3b30; --yellow:#ffcc00;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    display:flex;justify-content:center;padding:28px 16px 40px;
+  }
+  .container{width:100%;max-width:560px}
+  .logo{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+  .logo-badge{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2f6bff,#00c2a8);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px}
+  .logo-text{font-size:15px;color:var(--sub);letter-spacing:.4px}
+  h1{font-size:30px;line-height:1.25;font-weight:700;margin:0 0 22px;letter-spacing:.2px}
+  h1 .brand{color:var(--accent)}
+  .card{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.04)}
+  .card h2{font-size:16px;font-weight:600;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+  .card h2 .bar{width:4px;height:16px;border-radius:2px;background:var(--accent);display:inline-block}
+  .row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px}
+  .row:first-of-type{margin-top:0}
+  .row .label{color:var(--sub);font-size:15px;flex-shrink:0}
+  .row .value{flex:1;font-size:15px;font-weight:500;word-break:break-all}
+  .copy{flex-shrink:0;width:34px;height:34px;border:none;border-radius:10px;background:#f2f2f7;color:var(--sub);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:.15s}
+  .copy:active{transform:scale(.92);background:#e5e5ea}
+  .status-head{display:flex;align-items:center;justify-content:space-between}
+  .status-line{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--sub)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 3px rgba(255,204,0,.15)}
+  .dot.online{background:var(--green);box-shadow:0 0 0 3px rgba(52,199,89,.15)}
+  .dot.offline{background:var(--red);box-shadow:0 0 0 3px rgba(255,59,48,.15)}
+  .online-wrap{display:flex;align-items:baseline;gap:6px;margin-top:16px}
+  .online{font-size:40px;font-weight:700;letter-spacing:-1px}
+  .online-max{font-size:15px;color:var(--sub)}
+  .meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .meta{background:#f9f9fb;border-radius:12px;padding:12px 10px;text-align:center}
+  .meta .k{font-size:12px;color:var(--sub);margin-bottom:4px}
+  .meta .v{font-size:15px;font-weight:600}
+  .motd{margin-top:14px;font-size:13px;color:var(--sub);line-height:1.6;white-space:pre-line;background:#f9f9fb;border-radius:12px;padding:12px 14px;display:none}
+  .notice{padding:13px 0;border-bottom:1px solid var(--line)}
+  .notice:last-child{border-bottom:none;padding-bottom:0}
+  .notice:first-child{padding-top:0}
+  .notice .t{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .notice .tag{font-size:11px;font-weight:600;color:var(--accent);background:rgba(47,107,255,.08);border-radius:6px;padding:2px 7px}
+  .notice .tag.hot{color:#ff9500;background:rgba(255,149,0,.1)}
+  .notice .time{font-size:12px;color:var(--sub);margin-left:auto;font-weight:400}
+  .notice .c{font-size:14px;color:#515154;line-height:1.65;margin-top:6px}
+  .links{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{flex:1;min-width:120px;text-align:center;text-decoration:none;padding:13px 14px;border-radius:14px;font-size:14px;font-weight:600;background:#f2f2f7;color:var(--text);transition:.15s}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn:active{transform:scale(.98);opacity:.9}
+  .foot{text-align:center;color:var(--sub);font-size:12px;line-height:1.8;margin-top:22px}
+  .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(10px);background:rgba(0,0,0,.78);color:#fff;font-size:13px;padding:10px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:.25s;backdrop-filter:blur(8px);z-index:99}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (max-width:400px){h1{font-size:26px}.online{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">
+    <div class="logo-badge">TL</div>
+    <div class="logo-text">汀澜小镇 · TynLen</div>
+  </div>
+
+  <h1>欢迎来到<span class="brand">汀澜小镇</span><br>TynLen MC</h1>
+
+  <!-- 服务器信息 -->
+  <div class="card">
+    <h2><span class="bar"></span>服务器信息</h2>
+    <div class="row">
+      <span class="label">地址</span>
+      <span class="value" id="serverAddr">pm.rainplay.cn:46421</span>
+      <button class="copy" onclick="copyText('pm.rainplay.cn:46421','服务器地址')" title="复制">⧉</button>
+    </div>
+    <div class="row">
+      <span class="label">QQ 群</span>
+      <span class="value" id="qqGroup">790773911</span>
+      <button class="copy" onclick="copyText('790773911','QQ 群号')" title="复制">⧉</button>
+    </div>
+    <div class="row">
+      <span class="label">版本</span>
+      <span class="value">Paper 1.12.2 · Java 版</span>
+      <span style="width:34px"></span>
+    </div>
+  </div>
+
+  <!-- 实时状态 -->
+  <div class="card">
+    <div class="status-head">
+      <h2 style="margin:0"><span class="bar"></span>实时状态</h2>
+      <div class="status-line"><span class="dot" id="statusDot"></span><span id="statusText">查询中…</span></div>
+    </div>
+    <div class="online-wrap">
+      <span class="online" id="onlineCount">-</span>
+      <span class="online-max" id="onlineMax">/ - 在线</span>
+    </div>
+    <div class="meta-grid">
+      <div class="meta"><div class="k">延迟</div><div class="v" id="ping">-</div></div>
+      <div class="meta"><div class="k">版本</div><div class="v" id="version">-</div></div>
+      <div class="meta"><div class="k">状态</div><div class="v" id="state">-</div></div>
+    </div>
+    <div class="motd" id="motd"></div>
+  </div>
+
+  <!-- 公告 -->
+  <div class="card">
+    <h2><span class="bar"></span>服务器公告</h2>
+    <div id="notices"></div>
+  </div>
+
+  <!-- 快捷入口 -->
+  <div class="card">
+    <h2><span class="bar"></span>快速开始</h2>
+    <div class="links">
+      <a class="btn primary" href="https://qm.qq.com/q/790773911" target="_blank" rel="noopener">加入 QQ 群</a>
+      <a class="btn" href="#top" onclick="copyText('pm.rainplay.cn:46421','服务器地址');return false;">复制服务器地址</a>
+    </div>
+  </div>
+
+  <div class="foot">
+    汀澜小镇 · TynLen MC · 慢慢玩的 Minecraft 服务器<br>
+    © 2026 汀澜小镇
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ====== 公告（在这里修改，最新的放最上面） ====== */
+const NOTICES = [
+  {
+    tag: '重要',
+    hot: true,
+    title: '试运营第一阶段结束公告',
+    time: '2026-12-06',
+    content: '试运营第一阶段已结束，服务器将不再随意重置地形。感谢大家一路的陪伴与支持，接下来会持续优化玩法与体验。'
+  },
+  {
+    tag: '更新',
+    hot: false,
+    title: '功能更新：远程面板 & 新玩法',
+    time: '2026-12-06',
+    content: '新增每日任务、成就系统、跑酷、PVP 竞技、公会、好友与组队等玩法；服务器管理面板已上线，可实时查看状态与后台输出。'
+  },
+  {
+    tag: '提示',
+    hot: false,
+    title: '新玩家指南',
+    time: '2026-12-01',
+    content: '进服后请先阅读登录书（服务器手册），签到、在线奖励、每日任务都可在菜单中找到。有问题欢迎在 QQ 群反馈。'
+  }
+];
+
+const SERVER_IP = 'pm.rainplay.cn';
+const SERVER_PORT = '46421';
+const API = 'https://motd.minebbs.com/api/status?ip=' + encodeURIComponent(SERVER_IP) + '&port=' + encodeURIComponent(SERVER_PORT);
+
+function renderNotices() {
+  const box = document.getElementById('notices');
+  box.innerHTML = NOTICES.map(n => `
+    <div class="notice">
+      <div class="t">
+        <span class="tag ${n.hot ? 'hot' : ''}">${n.tag}</span>
+        ${n.title}
+        <span class="time">${n.time}</span>
+      </div>
+      <div class="c">${n.content}</div>
+    </div>`).join('');
+}
+
+async function fetchStatus() {
+  const dot = document.getElementById('statusDot');
+  const text = document.getElementById('statusText');
+  try {
+    const res = await fetch(API, { cache: 'no-store' });
+    const data = await res.json();
+    if (data.status === 'online') {
+      dot.className = 'dot online';
+      text.textContent = '在线';
+      const p = data.players || {};
+      document.getElementById('onlineCount').textContent = p.online != null ? p.online : '-';
+      document.getElementById('onlineMax').textContent = '/ ' + (p.max != null ? p.max : '-') + ' 在线';
+      document.getElementById('ping').textContent = (data.delay != null ? data.delay + 'ms' : '-');
+      document.getElementById('version').textContent = (data.version || '-').replace('Paper ', '');
+      document.getElementById('state').textContent = '正常';
+      const motd = document.getElementById('motd');
+      if (data.pureMotd) { motd.style.display = 'block'; motd.textContent = data.pureMotd; }
+    } else {
+      dot.className = 'dot offline';
+      text.textContent = '离线';
+      document.getElementById('onlineCount').textContent = '0';
+      document.getElementById('onlineMax').textContent = '/ - 在线';
+      document.getElementById('state').textContent = '离线';
+    }
+  } catch (e) {
+    dot.className = 'dot';
+    text.textContent = '查询失败';
+    document.getElementById('state').textContent = '未知';
+  }
+}
+
+function copyText(text, label) {
+  const done = () => showToast('已复制' + (label ? '：' + label : ''));
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) {}
+  document.body.removeChild(ta);
+}
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+renderNotices();
+fetchStatus();
+setInterval(fetchStatus, 60000);
+</script>
+</body>
+</html>
