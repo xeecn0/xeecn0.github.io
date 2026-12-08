@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>汀澜小镇 · TynLen MC</title>
-<meta name="description" content="汀澜小镇 TynLen —— 一个慢慢玩的 Minecraft 1.12.2 生存服务器。粘液科技、深渊工艺、经济商店、地标与领地、头衔系统、假人挂机。">
+<link rel="icon" href="s.icon">
+<meta name="description" content="汀澜小镇 TynLen —— 一个慢慢玩的 Minecraft 1.12.2 生存服务器。">
 <style>
   :root{
     --bg:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --sub:#86868b;
@@ -12,21 +13,125 @@
     --radius:20px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  
   body{
-    margin:0;background:var(--bg);color:var(--text);
+    margin:0;
+    background-color: var(--bg);
+    color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
     display:flex;justify-content:center;padding:28px 16px 40px;
+    overflow-x: hidden;
   }
-  .container{width:100%;max-width:560px}
+  
+  /* ================= 视差背景容器 ================= */
+  .bg-parallax {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: #f5f5f7;
+    /* 给予足够的上下空间防止视差移动时漏边 */
+    height: 120vh; 
+    margin-top: -10vh;
+    -webkit-transform: translate3d(0, 0, 0); /* 强制开启 GPU 加速 */
+    transform: translate3d(0, 0, 0);
+  }
+  
+  /* 动态呼吸光晕 */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+  }
+  
+  /* 光球 1：左上角，浅蓝色，大尺寸 */
+  .orb-1 {
+    width: 80vw; height: 80vw;
+    background: radial-gradient(circle, rgba(180, 215, 255, 0.45) 0%, rgba(180, 215, 255, 0) 70%);
+    top: -10%; left: -20%;
+    -webkit-animation: breath1 16s infinite alternate ease-in-out;
+    animation: breath1 16s infinite alternate ease-in-out;
+  }
+  
+  /* 光球 2：右下角，天蓝色，中大尺寸 */
+  .orb-2 {
+    width: 70vw; height: 70vw;
+    background: radial-gradient(circle, rgba(140, 210, 255, 0.35) 0%, rgba(140, 210, 255, 0) 70%);
+    bottom: 0%; right: -20%;
+    -webkit-animation: breath2 20s infinite alternate ease-in-out;
+    animation: breath2 20s infinite alternate ease-in-out;
+  }
+
+  /* 光球 3：中部，为了层次感补充 */
+  .orb-3 {
+    width: 60vw; height: 60vw;
+    background: radial-gradient(circle, rgba(200, 230, 255, 0.25) 0%, rgba(200, 230, 255, 0) 60%);
+    top: 40%; left: 20%;
+    -webkit-animation: breath3 14s infinite alternate ease-in-out;
+    animation: breath3 14s infinite alternate ease-in-out;
+  }
+
+  /* 舒张、收缩、漂移 动画关键帧 */
+  @-webkit-keyframes breath1 {
+    0% { -webkit-transform: translate(0, 0) scale(1); }
+    50% { -webkit-transform: translate(10vw, 5vh) scale(1.15); }
+    100% { -webkit-transform: translate(5vw, 10vh) scale(0.9); }
+  }
+  @keyframes breath1 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(10vw, 5vh) scale(1.15); }
+    100% { transform: translate(5vw, 10vh) scale(0.9); }
+  }
+
+  @-webkit-keyframes breath2 {
+    0% { -webkit-transform: translate(0, 0) scale(1.1); }
+    50% { -webkit-transform: translate(-10vw, -10vh) scale(0.95); }
+    100% { -webkit-transform: translate(-5vw, -5vh) scale(1.2); }
+  }
+  @keyframes breath2 {
+    0% { transform: translate(0, 0) scale(1.1); }
+    50% { transform: translate(-10vw, -10vh) scale(0.95); }
+    100% { transform: translate(-5vw, -5vh) scale(1.2); }
+  }
+
+  @-webkit-keyframes breath3 {
+    0% { -webkit-transform: translate(0, 0) scale(0.8); opacity: 0.5; }
+    100% { -webkit-transform: translate(15vw, -10vh) scale(1.2); opacity: 0.8; }
+  }
+  @keyframes breath3 {
+    0% { transform: translate(0, 0) scale(0.8); opacity: 0.5; }
+    100% { transform: translate(15vw, -10vh) scale(1.2); opacity: 0.8; }
+  }
+  /* ================================================= */
+
+  .container{width:100%;max-width:560px; position: relative; z-index: 1;}
   .logo{display:flex;align-items:center;gap:10px;margin-bottom:26px}
   .logo-badge{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2f6bff,#00c2a8);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px}
   .logo-text{font-size:15px;color:var(--sub);letter-spacing:.4px}
   h1{font-size:30px;line-height:1.25;font-weight:700;margin:0 0 22px;letter-spacing:.2px}
   h1 .brand{color:var(--accent)}
-  .card{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.04)}
+  
+  /* 卡片涌现动画 */
+  .card{
+    background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:16px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03),0 8px 24px rgba(0,0,0,.04);
+    opacity: 0;
+    -webkit-transform: translateY(30px) scale(0.95);
+    transform: translateY(30px) scale(0.95);
+    -webkit-transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), -webkit-transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+  }
+  .card.card-show {
+    opacity: 1;
+    -webkit-transform: translateY(0) scale(1);
+    transform: translateY(0) scale(1);
+  }
+
   .card h2{font-size:16px;font-weight:600;margin:0 0 14px;display:flex;align-items:center;gap:8px}
   .card h2 .bar{width:4px;height:16px;border-radius:2px;background:var(--accent);display:inline-block}
-  .row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px}
+  .row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px; background: #fff;}
   .row:first-of-type{margin-top:0}
   .row .label{color:var(--sub);font-size:15px;flex-shrink:0}
   .row .value{flex:1;font-size:15px;font-weight:500;word-break:break-all}
@@ -54,16 +159,36 @@
   .notice .time{font-size:12px;color:var(--sub);margin-left:auto;font-weight:400}
   .notice .c{font-size:14px;color:#515154;line-height:1.65;margin-top:6px}
   .links{display:flex;gap:10px;flex-wrap:wrap}
-  .btn{flex:1;min-width:120px;text-align:center;text-decoration:none;padding:13px 14px;border-radius:14px;font-size:14px;font-weight:600;background:#f2f2f7;color:var(--text);transition:.15s}
-  .btn.primary{background:var(--accent);color:#fff}
+  .btn{flex:1;min-width:120px;text-align:center;text-decoration:none;padding:13px 14px;border-radius:14px;font-size:14px;font-weight:600;background:#f2f2f7;color:var(--text);transition:.15s;display:inline-block;}
+  .btn.primary{background:var(--accent);color:#fff;box-shadow: 0 4px 12px rgba(47,107,255,0.25);}
   .btn:active{transform:scale(.98);opacity:.9}
   .foot{text-align:center;color:var(--sub);font-size:12px;line-height:1.8;margin-top:22px}
-  .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(10px);background:rgba(0,0,0,.78);color:#fff;font-size:13px;padding:10px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:.25s;backdrop-filter:blur(8px);z-index:99}
+  
+  .toast{
+    position:fixed;left:50%;top:34px;
+    transform:translateX(-50%) translateY(-20px);
+    background:#ffffff;color:#1d1d1f;
+    font-size:14px;font-weight:600;
+    padding:12px 24px;
+    border-radius:14px;
+    box-shadow:0 8px 24px rgba(0,0,0,.12);
+    opacity:0;pointer-events:none;
+    transition:all .3s ease;
+    z-index:99;
+  }
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  
   @media (max-width:400px){h1{font-size:26px}.online{font-size:34px}}
 </style>
 </head>
 <body>
+<!-- 视差动态背景层 -->
+<div class="bg-parallax" id="bgParallax">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
 <div class="container">
   <div class="logo">
     <div class="logo-badge">TL</div>
@@ -77,8 +202,8 @@
     <h2><span class="bar"></span>服务器信息</h2>
     <div class="row">
       <span class="label">地址</span>
-      <span class="value" id="serverAddr">pm.rainplay.cn:46421</span>
-      <button class="copy" onclick="copyText('pm.rainplay.cn:46421','服务器地址')" title="复制">⧉</button>
+      <span class="value" id="serverAddr">tynlen.5b5t.top</span>
+      <button class="copy" onclick="copyText('tynlen.5b5t.top','服务器地址')" title="复制">⧉</button>
     </div>
     <div class="row">
       <span class="label">QQ 群</span>
@@ -87,9 +212,16 @@
     </div>
     <div class="row">
       <span class="label">版本</span>
-      <span class="value">Paper 1.12.2 · Java 版</span>
+      <span class="value">Beast 1.12.2 · Java 版</span>
       <span style="width:34px"></span>
     </div>
+  </div>
+
+  <!-- 赞助我们 -->
+  <div class="card">
+    <h2><span class="bar"></span>赞助我们</h2>
+    <p style="font-size:14px;color:var(--sub);line-height:1.6;margin:0 0 16px;">您的支持是 TynLen 小镇持续运行的动力，感谢每一位赞助者！</p>
+    <a class="btn primary" style="display:block;width:100%;" href="pay.html">前往赞助</a>
   </div>
 
   <!-- 实时状态 -->
@@ -116,15 +248,6 @@
     <div id="notices"></div>
   </div>
 
-  <!-- 快捷入口 -->
-  <div class="card">
-    <h2><span class="bar"></span>快速开始</h2>
-    <div class="links">
-      <a class="btn primary" href="https://qm.qq.com/q/790773911" target="_blank" rel="noopener">加入 QQ 群</a>
-      <a class="btn" href="#top" onclick="copyText('pm.rainplay.cn:46421','服务器地址');return false;">复制服务器地址</a>
-    </div>
-  </div>
-
   <div class="foot">
     汀澜小镇 · TynLen MC · 慢慢玩的 Minecraft 服务器<br>
     © 2026 汀澜小镇
@@ -133,105 +256,172 @@
 <div class="toast" id="toast"></div>
 
 <script>
-/* ====== 公告（在这里修改，最新的放最上面） ====== */
-const NOTICES = [
+/* ====== 数据配置 ====== */
+var NOTICES = [
   {
     tag: '重要',
     hot: true,
     title: '试运营第一阶段结束公告',
     time: '2026-12-06',
     content: '试运营第一阶段已结束，服务器将不再随意重置地形。感谢大家一路的陪伴与支持，接下来会持续优化玩法与体验。'
-  },
-  {
-    tag: '更新',
-    hot: false,
-    title: '功能更新：远程面板 & 新玩法',
-    time: '2026-12-06',
-    content: '新增每日任务、成就系统、跑酷、PVP 竞技、公会、好友与组队等玩法；服务器管理面板已上线，可实时查看状态与后台输出。'
-  },
-  {
-    tag: '提示',
-    hot: false,
-    title: '新玩家指南',
-    time: '2026-12-01',
-    content: '进服后请先阅读登录书（服务器手册），签到、在线奖励、每日任务都可在菜单中找到。有问题欢迎在 QQ 群反馈。'
   }
 ];
 
-const SERVER_IP = 'pm.rainplay.cn';
-const SERVER_PORT = '46421';
-const API = 'https://motd.minebbs.com/api/status?ip=' + encodeURIComponent(SERVER_IP) + '&port=' + encodeURIComponent(SERVER_PORT);
+var SERVER_IP = 'tynlen.5b5t.top';
+var SERVER_PORT = '46421';
+var API = 'https://motd.minebbs.com/api/status?ip=' + encodeURIComponent(SERVER_IP) + '&port=' + encodeURIComponent(SERVER_PORT);
 
+/* ====== 渲染公告 ====== */
 function renderNotices() {
-  const box = document.getElementById('notices');
-  box.innerHTML = NOTICES.map(n => `
-    <div class="notice">
-      <div class="t">
-        <span class="tag ${n.hot ? 'hot' : ''}">${n.tag}</span>
-        ${n.title}
-        <span class="time">${n.time}</span>
-      </div>
-      <div class="c">${n.content}</div>
-    </div>`).join('');
-}
-
-async function fetchStatus() {
-  const dot = document.getElementById('statusDot');
-  const text = document.getElementById('statusText');
-  try {
-    const res = await fetch(API, { cache: 'no-store' });
-    const data = await res.json();
-    if (data.status === 'online') {
-      dot.className = 'dot online';
-      text.textContent = '在线';
-      const p = data.players || {};
-      document.getElementById('onlineCount').textContent = p.online != null ? p.online : '-';
-      document.getElementById('onlineMax').textContent = '/ ' + (p.max != null ? p.max : '-') + ' 在线';
-      document.getElementById('ping').textContent = (data.delay != null ? data.delay + 'ms' : '-');
-      document.getElementById('version').textContent = (data.version || '-').replace('Paper ', '');
-      document.getElementById('state').textContent = '正常';
-      const motd = document.getElementById('motd');
-      if (data.pureMotd) { motd.style.display = 'block'; motd.textContent = data.pureMotd; }
-    } else {
-      dot.className = 'dot offline';
-      text.textContent = '离线';
-      document.getElementById('onlineCount').textContent = '0';
-      document.getElementById('onlineMax').textContent = '/ - 在线';
-      document.getElementById('state').textContent = '离线';
-    }
-  } catch (e) {
-    dot.className = 'dot';
-    text.textContent = '查询失败';
-    document.getElementById('state').textContent = '未知';
+  var box = document.getElementById('notices');
+  var html = '';
+  for (var i = 0; i < NOTICES.length; i++) {
+    var n = NOTICES[i];
+    html += '<div class="notice">' +
+              '<div class="t">' +
+                '<span class="tag ' + (n.hot ? 'hot' : '') + '">' + n.tag + '</span>' +
+                n.title +
+                '<span class="time">' + n.time + '</span>' +
+              '</div>' +
+              '<div class="c">' + n.content + '</div>' +
+            '</div>';
   }
+  box.innerHTML = html;
 }
 
+/* ====== 获取状态 ====== */
+function fetchStatus() {
+  var dot = document.getElementById('statusDot');
+  var text = document.getElementById('statusText');
+  
+  var xhr = new XMLHttpRequest(); 
+  xhr.open('GET', API, true);
+  xhr.timeout = 5000; 
+  
+  xhr.onload = function() {
+    if (xhr.status >= 200 && xhr.status < 300) {
+      try {
+        var data = JSON.parse(xhr.responseText);
+        if (data.status === 'online') {
+          dot.className = 'dot online';
+          text.textContent = '在线';
+          var p = data.players || {};
+          document.getElementById('onlineCount').textContent = p.online != null ? p.online : '-';
+          document.getElementById('onlineMax').textContent = '/ ' + (p.max != null ? p.max : '-') + ' 在线';
+          document.getElementById('ping').textContent = (data.delay != null ? data.delay + 'ms' : '-');
+          document.getElementById('version').textContent = (data.version || '-').replace('Paper ', '');
+          document.getElementById('state').textContent = '正常';
+          var motd = document.getElementById('motd');
+          if (data.pureMotd) { motd.style.display = 'block'; motd.textContent = data.pureMotd; }
+        } else {
+          dot.className = 'dot offline';
+          text.textContent = '离线';
+          document.getElementById('onlineCount').textContent = '0';
+          document.getElementById('onlineMax').textContent = '/ - 在线';
+          document.getElementById('state').textContent = '离线';
+        }
+      } catch (e) {
+        handleFetchError();
+      }
+    } else {
+      handleFetchError();
+    }
+  };
+  
+  xhr.onerror = xhr.ontimeout = function() {
+    handleFetchError();
+  };
+  
+  xhr.send();
+}
+
+function handleFetchError() {
+  document.getElementById('statusDot').className = 'dot offline';
+  document.getElementById('statusText').textContent = '查询失败';
+  document.getElementById('onlineCount').textContent = '-';
+  document.getElementById('state').textContent = '未知';
+}
+
+/* ====== 卡片涌现与视差处理 ====== */
+var bgLayer = document.getElementById('bgParallax');
+var scrollTimer = null;
+var lastScrollTop = 0;
+
+function handleScroll() {
+  var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+  
+  // 1. 处理卡片涌现
+  var cards = document.getElementsByClassName('card');
+  var windowHeight = window.innerHeight || document.documentElement.clientHeight;
+  for (var i = 0; i < cards.length; i++) {
+    var card = cards[i];
+    if (card.className.indexOf('card-show') > -1) continue; 
+    var rect = card.getBoundingClientRect();
+    if (rect.top <= windowHeight - 50) {
+      card.className += ' card-show';
+    }
+  }
+
+  // 2. 处理背景视差 (核心逻辑：背景反向或极慢移动)
+  // 我们让背景只移动滚动距离的 15%，这就产生了“前景滑动快，背景几乎不动”的纵深感
+  var parallaxOffset = scrollTop * 0.15;
+  bgLayer.style.transform = 'translate3d(0, -' + parallaxOffset + 'px, 0)';
+
+  scrollTimer = null;
+}
+
+window.onload = function() {
+  renderNotices();
+  fetchStatus();
+  handleScroll(); // 初始化一次
+  setInterval(fetchStatus, 60000);
+};
+
+window.onscroll = function() {
+  if (scrollTimer) {
+    clearTimeout(scrollTimer);
+  }
+  // 50ms 的节流，确保老设备不掉帧
+  scrollTimer = setTimeout(handleScroll, 50); 
+};
+
+/* ====== 复制与提示 ====== */
 function copyText(text, label) {
-  const done = () => showToast('已复制' + (label ? '：' + label : ''));
+  var done = function() { showToast('复制成功'); };
+  
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    navigator.clipboard.writeText(text).then(done).catch(function() {
+      fallbackCopy(text, done);
+    });
   } else {
     fallbackCopy(text, done);
   }
 }
+
 function fallbackCopy(text, done) {
-  const ta = document.createElement('textarea');
-  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); done(); } catch (e) {}
+  var ta = document.createElement('textarea');
+  ta.value = text; 
+  ta.style.position = 'fixed'; 
+  ta.style.opacity = '0';
+  document.body.appendChild(ta); 
+  ta.select();
+  try { 
+    document.execCommand('copy'); 
+    done(); 
+  } catch (e) {}
   document.body.removeChild(ta);
 }
-let toastTimer = null;
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
-}
 
-renderNotices();
-fetchStatus();
-setInterval(fetchStatus, 60000);
+var toastTimer = null;
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; 
+  t.className = 'toast show'; 
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() {
+    t.className = 'toast';
+  }, 2000);
+}
 </script>
 </body>
 </html>
