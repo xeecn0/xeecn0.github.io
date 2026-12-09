@@ -31,21 +31,13 @@
     overflow: hidden;
     pointer-events: none;
     background-color: #f5f5f7;
-    /* 给予足够的上下空间防止视差移动时漏边 */
     height: 120vh; 
     margin-top: -10vh;
-    -webkit-transform: translate3d(0, 0, 0); /* 强制开启 GPU 加速 */
+    -webkit-transform: translate3d(0, 0, 0);
     transform: translate3d(0, 0, 0);
   }
   
-  /* 动态呼吸光晕 */
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    will-change: transform;
-  }
-  
-  /* 光球 1：左上角，浅蓝色，大尺寸 */
+  .orb { position: absolute; border-radius: 50%; will-change: transform; }
   .orb-1 {
     width: 80vw; height: 80vw;
     background: radial-gradient(circle, rgba(180, 215, 255, 0.45) 0%, rgba(180, 215, 255, 0) 70%);
@@ -53,8 +45,6 @@
     -webkit-animation: breath1 16s infinite alternate ease-in-out;
     animation: breath1 16s infinite alternate ease-in-out;
   }
-  
-  /* 光球 2：右下角，天蓝色，中大尺寸 */
   .orb-2 {
     width: 70vw; height: 70vw;
     background: radial-gradient(circle, rgba(140, 210, 255, 0.35) 0%, rgba(140, 210, 255, 0) 70%);
@@ -63,16 +53,6 @@
     animation: breath2 20s infinite alternate ease-in-out;
   }
 
-  /* 光球 3：中部，为了层次感补充 */
-  .orb-3 {
-    width: 60vw; height: 60vw;
-    background: radial-gradient(circle, rgba(200, 230, 255, 0.25) 0%, rgba(200, 230, 255, 0) 60%);
-    top: 40%; left: 20%;
-    -webkit-animation: breath3 14s infinite alternate ease-in-out;
-    animation: breath3 14s infinite alternate ease-in-out;
-  }
-
-  /* 舒张、收缩、漂移 动画关键帧 */
   @-webkit-keyframes breath1 {
     0% { -webkit-transform: translate(0, 0) scale(1); }
     50% { -webkit-transform: translate(10vw, 5vh) scale(1.15); }
@@ -83,7 +63,6 @@
     50% { transform: translate(10vw, 5vh) scale(1.15); }
     100% { transform: translate(5vw, 10vh) scale(0.9); }
   }
-
   @-webkit-keyframes breath2 {
     0% { -webkit-transform: translate(0, 0) scale(1.1); }
     50% { -webkit-transform: translate(-10vw, -10vh) scale(0.95); }
@@ -94,16 +73,6 @@
     50% { transform: translate(-10vw, -10vh) scale(0.95); }
     100% { transform: translate(-5vw, -5vh) scale(1.2); }
   }
-
-  @-webkit-keyframes breath3 {
-    0% { -webkit-transform: translate(0, 0) scale(0.8); opacity: 0.5; }
-    100% { -webkit-transform: translate(15vw, -10vh) scale(1.2); opacity: 0.8; }
-  }
-  @keyframes breath3 {
-    0% { transform: translate(0, 0) scale(0.8); opacity: 0.5; }
-    100% { transform: translate(15vw, -10vh) scale(1.2); opacity: 0.8; }
-  }
-  /* ================================================= */
 
   .container{width:100%;max-width:560px; position: relative; z-index: 1;}
   .logo{display:flex;align-items:center;gap:10px;margin-bottom:26px}
@@ -186,7 +155,6 @@
 <div class="bg-parallax" id="bgParallax">
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
 </div>
 
 <div class="container">
@@ -222,6 +190,13 @@
     <h2><span class="bar"></span>赞助我们</h2>
     <p style="font-size:14px;color:var(--sub);line-height:1.6;margin:0 0 16px;">您的支持是 TynLen 小镇持续运行的动力，感谢每一位赞助者！</p>
     <a class="btn primary" style="display:block;width:100%;" href="pay.html">前往赞助</a>
+  </div>
+
+  <!-- 意见反馈 (新增) -->
+  <div class="card">
+    <h2><span class="bar"></span>意见反馈</h2>
+    <p style="font-size:14px;color:var(--sub);line-height:1.6;margin:0 0 16px;">遇到 Bug、对玩法有建议，或想举报违规玩家？欢迎前往反馈平台！</p>
+    <a class="btn" style="display:block;width:100%;background:#eef2ff;color:var(--accent);" href="http://pm.rainplay.cn:39566/" target="_blank">前往反馈平台</a>
   </div>
 
   <!-- 实时状态 -->
@@ -267,7 +242,8 @@ var NOTICES = [
   }
 ];
 
-var SERVER_IP = 'tynlen.5b5t.top';
+/* 注意：这里改成你要求的 API 验证地址 */
+var SERVER_IP = 'pm.rainplay.cn';
 var SERVER_PORT = '46421';
 var API = 'https://motd.minebbs.com/api/status?ip=' + encodeURIComponent(SERVER_IP) + '&port=' + encodeURIComponent(SERVER_PORT);
 
@@ -345,7 +321,6 @@ function handleFetchError() {
 /* ====== 卡片涌现与视差处理 ====== */
 var bgLayer = document.getElementById('bgParallax');
 var scrollTimer = null;
-var lastScrollTop = 0;
 
 function handleScroll() {
   var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
@@ -362,8 +337,7 @@ function handleScroll() {
     }
   }
 
-  // 2. 处理背景视差 (核心逻辑：背景反向或极慢移动)
-  // 我们让背景只移动滚动距离的 15%，这就产生了“前景滑动快，背景几乎不动”的纵深感
+  // 2. 处理背景视差
   var parallaxOffset = scrollTop * 0.15;
   bgLayer.style.transform = 'translate3d(0, -' + parallaxOffset + 'px, 0)';
 
@@ -373,7 +347,7 @@ function handleScroll() {
 window.onload = function() {
   renderNotices();
   fetchStatus();
-  handleScroll(); // 初始化一次
+  handleScroll();
   setInterval(fetchStatus, 60000);
 };
 
@@ -381,7 +355,6 @@ window.onscroll = function() {
   if (scrollTimer) {
     clearTimeout(scrollTimer);
   }
-  // 50ms 的节流，确保老设备不掉帧
   scrollTimer = setTimeout(handleScroll, 50); 
 };
 
