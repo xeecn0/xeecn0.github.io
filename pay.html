@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>赞助我们 · 汀澜小镇 TynLen</title>
+<link rel="icon" href="s.icon">
+<style>
+  :root{
+    --bg:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --sub:#86868b;
+    --line:#e5e5ea; --accent:#2f6bff; --green:#34c759; --red:#ff3b30; --yellow:#ffcc00;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  
+  body{
+    margin:0;
+    background-color: var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    display:flex;justify-content:center;padding:28px 16px 40px;
+    overflow-x: hidden;
+  }
+  
+  /* ================= 视差背景容器 ================= */
+  .bg-parallax {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: #f5f5f7;
+    height: 120vh; 
+    margin-top: -10vh;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+  }
+  
+  .orb { position: absolute; border-radius: 50%; will-change: transform; }
+  .orb-1 {
+    width: 80vw; height: 80vw;
+    background: radial-gradient(circle, rgba(180, 215, 255, 0.45) 0%, rgba(180, 215, 255, 0) 70%);
+    top: -10%; left: -20%;
+    -webkit-animation: breath1 16s infinite alternate ease-in-out;
+    animation: breath1 16s infinite alternate ease-in-out;
+  }
+  .orb-2 {
+    width: 70vw; height: 70vw;
+    background: radial-gradient(circle, rgba(140, 210, 255, 0.35) 0%, rgba(140, 210, 255, 0) 70%);
+    bottom: 0%; right: -20%;
+    -webkit-animation: breath2 20s infinite alternate ease-in-out;
+    animation: breath2 20s infinite alternate ease-in-out;
+  }
+
+  @-webkit-keyframes breath1 {
+    0% { -webkit-transform: translate(0, 0) scale(1); }
+    50% { -webkit-transform: translate(10vw, 5vh) scale(1.15); }
+    100% { -webkit-transform: translate(5vw, 10vh) scale(0.9); }
+  }
+  @keyframes breath1 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(10vw, 5vh) scale(1.15); }
+    100% { transform: translate(5vw, 10vh) scale(0.9); }
+  }
+  @-webkit-keyframes breath2 {
+    0% { -webkit-transform: translate(0, 0) scale(1.1); }
+    50% { -webkit-transform: translate(-10vw, -10vh) scale(0.95); }
+    100% { -webkit-transform: translate(-5vw, -5vh) scale(1.2); }
+  }
+  @keyframes breath2 {
+    0% { transform: translate(0, 0) scale(1.1); }
+    50% { transform: translate(-10vw, -10vh) scale(0.95); }
+    100% { transform: translate(-5vw, -5vh) scale(1.2); }
+  }
+
+  .container{width:100%;max-width:560px; position: relative; z-index: 1;}
+  
+  /* 顶部返回导航 */
+  .nav-header { display: flex; align-items: center; margin-bottom: 20px; }
+  .back-btn { 
+    display: flex; align-items: center; gap: 6px; text-decoration: none; color: var(--accent); 
+    font-size: 16px; font-weight: 600; padding: 8px 12px; background: rgba(47,107,255,0.08); 
+    border-radius: 12px; transition: 0.2s;
+  }
+  .back-btn:active { transform: scale(0.96); background: rgba(47,107,255,0.15); }
+
+  h1{font-size:28px;line-height:1.25;font-weight:700;margin:0 0 22px;letter-spacing:.2px}
+  h1 .brand{color:var(--accent)}
+  
+  /* 卡片涌现动画 */
+  .card{
+    background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:16px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03),0 8px 24px rgba(0,0,0,.04);
+    opacity: 0;
+    -webkit-transform: translateY(30px) scale(0.95);
+    transform: translateY(30px) scale(0.95);
+    -webkit-transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), -webkit-transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+  }
+  .card.card-show {
+    opacity: 1;
+    -webkit-transform: translateY(0) scale(1);
+    transform: translateY(0) scale(1);
+  }
+
+  .card h2{font-size:16px;font-weight:600;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+  .card h2 .bar{width:4px;height:16px;border-radius:2px;background:var(--accent);display:inline-block}
+  
+  /* 点券比例大展示 */
+  .rate-box { text-align: center; padding: 10px 0; }
+  .rate-title { font-size: 14px; color: var(--sub); margin-bottom: 8px; }
+  .rate-value { font-size: 36px; font-weight: 800; color: var(--accent); letter-spacing: -1px; }
+  .rate-value span { font-size: 18px; font-weight: 600; color: var(--text); margin: 0 8px; }
+
+  /* 支付宝收款码 */
+  .qr-container { text-align: center; padding: 10px 0; }
+  .qr-img { 
+    width: 220px; height: 220px; object-fit: cover; border-radius: 16px; 
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08); border: 4px solid #fff;
+  }
+  .qr-tip { font-size: 13px; color: var(--sub); margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+  /* 流程步骤 */
+  .step { display: flex; gap: 12px; margin-bottom: 16px; }
+  .step:last-child { margin-bottom: 0; }
+  .step-num { 
+    width: 24px; height: 24px; background: var(--accent); color: #fff; 
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+    font-size: 13px; font-weight: bold; flex-shrink: 0; 
+  }
+  .step-text { font-size: 14px; color: #515154; line-height: 1.6; }
+  .step-text strong { color: var(--text); }
+
+  /* 复制按钮 */
+  .copy-btn {
+    display: inline-block; background: #f2f2f7; color: var(--accent); font-size: 14px; 
+    font-weight: 600; padding: 10px 16px; border-radius: 12px; border: none; 
+    margin-top: 12px; cursor: pointer; transition: 0.15s; width: 100%; text-align: center;
+  }
+  .copy-btn:active { transform: scale(0.98); background: #e5e5ea; }
+
+  .foot{text-align:center;color:var(--sub);font-size:12px;line-height:1.8;margin-top:22px}
+  
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;top:34px;
+    transform:translateX(-50%) translateY(-20px);
+    background:#ffffff;color:#1d1d1f;
+    font-size:14px;font-weight:600;
+    padding:12px 24px;
+    border-radius:14px;
+    box-shadow:0 8px 24px rgba(0,0,0,.12);
+    opacity:0;pointer-events:none;
+    transition:all .3s ease;
+    z-index:99;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  
+  @media (max-width:400px){
+    h1{font-size:26px}
+    .qr-img{width: 180px; height: 180px;}
+    .rate-value { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<!-- 视差动态背景层 -->
+<div class="bg-parallax" id="bgParallax">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+</div>
+
+<div class="container">
+  <div class="nav-header">
+    <a href="index.html" class="back-btn">〈 返回首页</a>
+  </div>
+
+  <h1>赞助<span class="brand">汀澜小镇</span></h1>
+
+  <!-- 比例说明 -->
+  <div class="card">
+    <h2><span class="bar"></span>点券兑换比例</h2>
+    <div class="rate-box">
+      <div class="rate-title">当前兑换比例</div>
+      <div class="rate-value">1 <span>元 =</span> 100 <span>点券</span></div>
+    </div>
+  </div>
+
+  <!-- 支付宝收款码 -->
+  <div class="card">
+    <h2><span class="bar"></span>支付宝扫码支付</h2>
+    <div class="qr-container">
+      <!-- 请确保同目录下有 p.png 文件 -->
+      <img src="p.png" alt="支付宝收款码" class="qr-img">
+      <div class="qr-tip">请使用支付宝 App 扫码支付</div>
+    </div>
+  </div>
+
+  <!-- 兑换流程 -->
+  <div class="card">
+    <h2><span class="bar"></span>如何兑换点券</h2>
+    
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">使用支付宝扫码支付你想要的金额（如：付款 <strong>5元</strong>）。</div>
+    </div>
+    
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">付款成功后，<strong>截图保存支付凭证</strong>。</div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">
+        添加腐竹 QQ 并提供截图。腐竹核对后会将点券发放至你的账户。
+      </div>
+    </div>
+
+    <!-- 一键复制 QQ 按钮 -->
+    <button class="copy-btn" onclick="copyText('2913264323')">
+      ⧉ 复制腐竹 QQ 号：2913264323
+    </button>
+  </div>
+
+  <div class="foot">
+    汀澜小镇 · TynLen MC<br>
+    感谢您的支持，我们将持续优化游戏体验。
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var bgLayer = document.getElementById('bgParallax');
+var scrollTimer = null;
+
+function handleScroll() {
+  var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+  
+  // 1. 处理卡片涌现
+  var cards = document.getElementsByClassName('card');
+  var windowHeight = window.innerHeight || document.documentElement.clientHeight;
+  for (var i = 0; i < cards.length; i++) {
+    var card = cards[i];
+    if (card.className.indexOf('card-show') > -1) continue; 
+    var rect = card.getBoundingClientRect();
+    if (rect.top <= windowHeight - 50) {
+      card.className += ' card-show';
+    }
+  }
+
+  // 2. 处理背景视差
+  var parallaxOffset = scrollTop * 0.15;
+  bgLayer.style.transform = 'translate3d(0, -' + parallaxOffset + 'px, 0)';
+
+  scrollTimer = null;
+}
+
+window.onload = function() {
+  handleScroll();
+};
+
+window.onscroll = function() {
+  if (scrollTimer) {
+    clearTimeout(scrollTimer);
+  }
+  scrollTimer = setTimeout(handleScroll, 50); 
+};
+
+/* ====== 复制功能 ====== */
+function copyText(text) {
+  var done = function() { showToast('复制成功'); };
+  
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function() {
+      fallbackCopy(text, done);
+    });
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, done) {
+  var ta = document.createElement('textarea');
+  ta.value = text; 
+  ta.style.position = 'fixed'; 
+  ta.style.opacity = '0';
+  document.body.appendChild(ta); 
+  ta.select();
+  try { 
+    document.execCommand('copy'); 
+    done(); 
+  } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+var toastTimer = null;
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; 
+  t.className = 'toast show'; 
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() {
+    t.className = 'toast';
+  }, 2000);
+}
+</script>
+</body>
+</html>
